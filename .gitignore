@@ -1,0 +1,21 @@
+# Elpaca / package state (local machine)
+/elpaca/
+/eln-cache/
+/auto-save-list/
+/tramp
+/url/
+/var/
+/treemacs-persist
+/.cache/
+/projectile-bookmarks.eld
+/recentf
+/recentf.eld
+/history
+/places
+/ido.last
+/*.eld
+/*.elc
+*~
+\#*\#
+.DS_Store
+
