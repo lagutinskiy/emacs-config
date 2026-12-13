@@ -24,6 +24,8 @@ Nerd Font, and symlink this repo to `~/.emacs.d` (existing configs are backed up
 ### Manual symlink
 
 ```bash
+# ~/.emacs is loaded instead of ~/.emacs.d/init.el (openSUSE ships a skeleton).
+mv ~/.emacs ~/.emacs.bak 2>/dev/null || true
 mv ~/.emacs.d ~/.emacs.d.bak 2>/dev/null || true
 ln -s /path/to/emacs-config ~/.emacs.d
 emacs

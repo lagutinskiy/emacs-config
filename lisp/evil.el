@@ -40,12 +40,6 @@
   :config
   (evil-commentary-mode 1))
 
-(use-package general
-  :ensure t
-  :after evil
-  :config
-  (general-evil-setup t))
-
 (provide 'my-evil)
 ;;; evil.el ends here
 

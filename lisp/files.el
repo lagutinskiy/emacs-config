@@ -22,6 +22,7 @@
   :defer t
   :custom
   (treemacs-width 32)
+  (treemacs-position 'right)
   (treemacs-follow-after-init t)
   (treemacs-is-never-other-window t)
   (treemacs-project-follow-cleanup t)
@@ -34,7 +35,28 @@
   (when (fboundp 'treemacs-git-mode)
     (treemacs-git-mode 'deferred))
   (when (fboundp 'treemacs-hide-gitignored-files-mode)
-    (treemacs-hide-gitignored-files-mode 1)))
+    (treemacs-hide-gitignored-files-mode 1))
+  ;; An empty workspace prompts for "Project root" in the minibuffer.
+  ;; Vertico then draws that directory listing under the windows, while
+  ;; the side window stays blank until the prompt returns.
+  (advice-add #'treemacs--read-first-project-path :override
+              #'my/treemacs-read-first-project-path))
+
+(defun my/treemacs-read-first-project-path ()
+  "Choose a Treemacs root without prompting.
+Prefer the project of the window Treemacs was opened from, then that
+window's `default-directory'."
+  (when (treemacs-workspace->is-empty?)
+    (let* ((origin (or (get-mru-window nil nil t)
+                       (next-window nil 'no-minibuf)))
+           (buffer (and origin (window-buffer origin))))
+      (file-truename
+       (or (and buffer
+                (with-current-buffer buffer
+                  (when-let ((project (project-current nil)))
+                    (project-root project))))
+           (and buffer (buffer-local-value 'default-directory buffer))
+           default-directory)))))
 
 (use-package treemacs-evil
   :ensure t

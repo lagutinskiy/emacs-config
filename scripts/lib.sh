@@ -9,7 +9,22 @@ info()  { printf '==> %s\n' "$*"; }
 warn()  { printf '!!  %s\n' "$*" >&2; }
 die()   { printf 'error: %s\n' "$*" >&2; exit 1; }
 
+# ~/.emacs (and ~/.emacs.el) are loaded instead of ~/.emacs.d/init.el.
+# openSUSE still drops a skeleton ~/.emacs in the home directory.
+retire_shadowing_init() {
+  local base file backup
+  for base in .emacs .emacs.el .emacs.elc; do
+    file="${HOME}/${base}"
+    if [[ -e "${file}" || -L "${file}" ]]; then
+      backup="${file}.bak.$(date +%Y%m%d%H%M%S)"
+      warn "Moving ${file} aside (it overrides ~/.emacs.d/init.el) -> ${backup}"
+      mv "${file}" "${backup}"
+    fi
+  done
+}
+
 link_emacs_dir() {
+  retire_shadowing_init
   local target="${HOME}/.emacs.d"
   if [[ -L "${target}" ]]; then
     local current

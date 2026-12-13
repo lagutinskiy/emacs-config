@@ -9,6 +9,8 @@
   :ensure t
   :after evil
   :config
+  (general-evil-setup t)
+
   (general-create-definer my/leader-keys
     :states '(normal visual motion)
     :keymaps 'override
